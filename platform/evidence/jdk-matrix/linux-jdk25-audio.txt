@@ -1,0 +1,3 @@
+network=none uid=65532:65532 read_only=true exit=0 oom=false
+captured.raw 13021632 PCM bytes, 0 nonzero bytes
+world-captured.raw 76152432 PCM bytes, 89344 nonzero bytes

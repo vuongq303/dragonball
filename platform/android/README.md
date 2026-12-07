@@ -4,7 +4,7 @@
 
 ## Chuẩn bị
 
-- Git, Python 3.10+, JDK 21 đầy đủ, Gradle 9.6.0, Android SDK Platform 37.0, Build Tools 36.0.0 và 37.0.0, Platform Tools, NDK 29.0.14206865.
+- Git, Python 3.10+, Gradle 9.6.0, Android SDK Platform 37.0, Build Tools 36.0.0 và 37.0.0, Platform Tools, NDK 29.0.14206865. Build APK/AAB cần JDK chạy được Gradle 9.6.0 và Android Gradle Plugin 9.4.1, với compiler hỗ trợ Java 21 theo cấu hình của J2ME Loader. Đã kiểm thử build APK/AAB bằng JDK 21.
 - Checkout [J2ME Loader](https://github.com/nikita36078/J2ME-Loader) tại `776f13e364380583338ce73af0bc984a7409f676` và khởi tạo submodule TinySoundFont của commit này.
 - Hai checkout trong một thư mục vendor. [PNGJ](https://github.com/nikita36078/pngj) ở thư mục `pngj` tại `93a07e88e6ea07bd6aee4ef34fa8c17630323ac8` và [FilePicker](https://github.com/nikita36078/filepicker) ở thư mục `filepicker` tại `dc26b8281e2e71019501db85f526daeca09dd80d`. Bộ build đóng gói mã nguồn theo commit, thay cho tải thư viện qua JitPack.
 - Tải `asm-9.11.jar` từ Maven Central. Bộ build đối chiếu SHA-512 đã ghim trong mã.
@@ -26,7 +26,7 @@ Trên Windows, dùng `build_android.bat` với cùng đối số. Các biến m�
 
 Khi thành công, bản debug ghi APK và AAB vào `dist/Android/Debug/`. Bản release ghi vào `dist/Android/`. Dùng `--mode release --signing-properties /path/to/keystore.properties` hoặc biến `ANDROID_SIGNING_PROPERTIES` để chỉ đường dẫn cấu hình ký bên ngoài repository. Dùng đường dẫn tuyệt đối cho `storeFile`. Tuyệt đối không commit khóa hoặc mật khẩu ký.
 
-Có thể chỉ kiểm tra chuyển đổi client bằng `--prepare-only --output /path/to/client.dex`, bỏ `--vendor-sources` và `--gradle`. Tệp này thiếu runtime Java ME và không cài được như APK.
+Có thể chỉ kiểm tra chuyển đổi client bằng `--prepare-only --output /path/to/client.dex`, bỏ `--vendor-sources` và `--gradle`. Các lần kiểm thử với JDK 17, 21 và 26 tạo cùng bytecode DEX. Tệp này thiếu runtime Java ME và không cài được như APK.
 
 ## Phạm vi
 

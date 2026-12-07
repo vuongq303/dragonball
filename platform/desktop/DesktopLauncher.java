@@ -7,6 +7,7 @@ package dev.dragonball.desktop;
 import java.io.File;
 import java.io.IOException;
 import java.net.URLEncoder;
+import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -19,6 +20,7 @@ import org.recompile.mobile.Mobile;
 public final class DesktopLauncher {
     private static final String VERSION = "2.0.0";
     private static final String GAME_JAR = "dragonball-game.jar";
+    private static final String EMULATOR_ENCODING = "ISO_8859_1";
 
     private DesktopLauncher() {}
 
@@ -30,6 +32,7 @@ public final class DesktopLauncher {
             return;
         }
         if (args.length == 1 && args[0].equals("--check-offline")) {
+            checkEncoding();
             checkOffline();
             return;
         }
@@ -37,6 +40,7 @@ public final class DesktopLauncher {
             throw new IllegalArgumentException("Expected no arguments, --version or --check-offline");
         }
 
+        checkEncoding();
         Path profile = profileDirectory();
         Files.createDirectories(profile.resolve("freej2me_system"));
         System.setProperty("dragonball.profile", profile + File.separator);
@@ -60,7 +64,7 @@ public final class DesktopLauncher {
         try {
             String program = isWindows() ? "java.exe" : "java";
             Path java = Path.of(System.getProperty("java.home"), "bin", program);
-            new ProcessBuilder(java.toString(), "-Dfile.encoding=ISO_8859_1",
+            new ProcessBuilder(java.toString(), "-Dfile.encoding=" + EMULATOR_ENCODING,
                     "-jar", launcherJar().toString()).start();
         } catch (Exception error) {
             System.err.println("Reopen DragonBallOnline to restart: " + error.getMessage());
@@ -71,6 +75,16 @@ public final class DesktopLauncher {
     private static Path launcherJar() throws Exception {
         return Path.of(DesktopLauncher.class.getProtectionDomain()
                 .getCodeSource().getLocation().toURI()).toRealPath();
+    }
+
+    private static void checkEncoding() {
+        Charset encoding = Charset.defaultCharset();
+        if (!StandardCharsets.ISO_8859_1.equals(encoding)) {
+            throw new IllegalStateException("FreeJ2ME-Plus requires ISO-8859-1 encoding, but the runtime uses "
+                    + encoding + ". Launch with the packaged executable or script.");
+        }
+        // FreeJ2ME-Plus compares this property's spelling to its legacy alias.
+        System.setProperty("file.encoding", EMULATOR_ENCODING);
     }
 
     private static void checkOffline() throws IOException {
