@@ -24,7 +24,7 @@ Container rootless dùng mạng `none`, người dùng 65532, bỏ toàn bộ ca
 
 Log hiển thị một số ảnh x1 thiếu gồm `bg/light.png`, `mainImage/myTexture2dat-trai-dat.png`, `glass0.png` và `glass1.png`. Game vẫn vẽ được menu sau các cảnh báo. Chưa xác minh chất lượng ở mọi bản đồ hoặc mức scale. Audio line không có trong container. Chất lượng âm thanh, GPU, FPS, độ ổn định dài hạn và điều khiển trên thiết bị mobile chưa được đo.
 
-Archive Linux SHA-256 `ff089ce730ab61a0cf396f04d72029024c55a54092b85e4f0557a5b368d3e704`. Đã đọc danh mục archive, xác nhận launcher, JAR và Java runtime có trong gói.
+Archive Linux trước thay đổi bộ dò JDK có SHA-256 `ff089ce730ab61a0cf396f04d72029024c55a54092b85e4f0557a5b368d3e704`. Đã đọc danh mục archive, xác nhận launcher, JAR và Java runtime có trong gói.
 
 
 ## Kiểm tra APK và AAB
@@ -39,3 +39,32 @@ Archive Linux SHA-256 `ff089ce730ab61a0cf396f04d72029024c55a54092b85e4f0557a5b36
 | AAB Debug | 174.353.860 byte | `7de2d47f7ebecaf4d2ab2621fdc85a53540020c662b936c2cadce9b27b40ddec` |
 
 Đã khắc phục lỗi môi trường Gradle, vùng lưu thiết lập Android chỉ đọc, nhận diện SDK Platform 37.0 và thiếu Build Tools 36.0.0 khi build module thư viện. Dependency JitPack được thay bằng hai checkout mã nguồn đúng revision và dependency tương ứng trên Maven Central. Cảnh báo native/Java từ upstream vẫn còn trong log. Các ca gameplay, hiệu suất dài hạn và khả năng tương thích Android chưa được xác nhận từ kiểm tra gói.
+
+
+## Kiểm thử bộ dò JDK Desktop
+
+Toàn bộ 1.198 nguồn Java đã biên dịch với `--release 17`. Mỗi gói có 1.452 lớp Desktop ở classfile major 61. Kiểm tra riêng mức ngôn ngữ của mã nguồn xác nhận `--release 11` có thể biên dịch, còn `--release 10` thất bại tại các API như `String.repeat` và `Path.of`. Mức tối thiểu mà pipeline Desktop hỗ trợ là Java 17. Bộ dò chấp nhận JDK mới hơn khi compiler, runtime và công cụ cần dùng vượt qua phép thử.
+
+| Temurin JDK trên Linux x86-64 | Build native + launcher + kiểm tra offline |
+| --- | --- |
+| 17.0.21.1+2 | PASS. [Log](platform/evidence/jdk-matrix/linux-jdk17.log) |
+| 21.0.11+10 | PASS. [Log](platform/evidence/jdk-matrix/linux-jdk21.log) |
+| 22.0.2+9 | PASS. [Log](platform/evidence/jdk-matrix/linux-jdk22.log) |
+| 23.0.2+7 | PASS. [Log](platform/evidence/jdk-matrix/linux-jdk23.log) |
+| 24.0.2+12 | PASS. [Log](platform/evidence/jdk-matrix/linux-jdk24.log) |
+| 25.0.5.1+2 | PASS. [Log](platform/evidence/jdk-matrix/linux-jdk25.log) |
+| 26.0.2.1+1 | PASS. [Log](platform/evidence/jdk-matrix/default-26-final.log) |
+
+- **Tự chọn JDK.** Build 17 không có `JAVA_HOME`, chọn Java từ `PATH` và tự tải commit FreeJ2ME-Plus cố định. Build 26 tái sử dụng cache. OpenJDK Debian 21.0.13 mặc định thất bại phép thử compiler do bộ cài hiện tại thiếu hỗ trợ `--release 17`. Script đã thử bản Temurin 21 đầy đủ tiếp theo. `--java-version 25` chọn đúng JDK 25 dù `JAVA_HOME` trỏ đến 21. Sáu kiểm thử hồi quy Python đạt. [Log lựa chọn 25](platform/evidence/jdk-matrix/linux-jdk25-selector.log)
+- **Thiếu công cụ đóng gói.** Đã build JAR với script và runtime đi kèm từ bản JDK 17 thử nghiệm thiếu `jpackage`. Mở hồ sơ RMS và vào bản đồ bằng script trong container. Một ca riêng thiếu cả `jar`, `jlink` và `jpackage` đi tới kiểm tra launcher thành công với ZIP JAR và runtime đầy đủ được sao chép. Đã sửa script POSIX để có thể tìm runtime bằng cú pháp shell khi môi trường tối giản thiếu `dirname`. [Log portable](platform/evidence/jdk-matrix/portable-final.log) · [Ảnh game](platform/evidence/jdk-matrix/linux-portable-world.png) · [Log bản thiếu ba công cụ](platform/evidence/jdk-matrix/compiler-only.log)
+- **Gameplay, đồ họa và RMS.** JDK 17 mở game từ hồ sơ trống, tạo nhân vật, vào bản đồ, di chuyển và đọc lại cùng ô lưu sau khi mở lại. JDK 26 đọc được hồ sơ thử từ bản trước rồi vào bản đồ và phản hồi phím di chuyển. JDK 25 hiển thị cảnh game, phản hồi di chuyển/nhảy và ghi 89.344 byte PCM khác 0 qua thiết bị âm thanh ảo trong lúc chơi. Đây là kiểm tra tín hiệu âm thanh và hành vi trong Xvfb/Docker ngắt mạng, UID không đặc quyền. [JDK 17 mở lại RMS](platform/evidence/jdk-matrix/jdk17-native-restored-menu.png) · [JDK 26 di chuyển](platform/evidence/jdk-matrix/linux-jdk26-world.png) · [JDK 25 âm thanh](platform/evidence/jdk-matrix/linux-jdk25-audio.txt) · [Thông số container](platform/evidence/jdk-matrix/gui-isolation.txt)
+- **Khởi động trên các JDK còn lại trong ma trận.** JDK 21, 22, 23 và 24 đều mở MIDlet và vẽ menu trong Xvfb. [JDK 21](platform/evidence/jdk-matrix/linux-jdk21-menu.png) · [JDK 22](platform/evidence/jdk-matrix/linux-jdk22-menu.png) · [JDK 23](platform/evidence/jdk-matrix/linux-jdk23-menu.png) · [JDK 24](platform/evidence/jdk-matrix/linux-jdk24-menu.png)
+- **Bảo toàn game.** Đối chiếu SHA-256 theo từng tệp xác nhận 5.406 mục của JAR game trùng với bản đóng gói trước ở cả bảy phiên bản Java và hai ca portable. Bốn phép thử chặn mạng của launcher vẫn đạt trên từng gói. Khác biệt checksum toàn archive của JAR game đến từ chú thích commit của Git.
+- **Android.** Bước chuẩn bị DEX đã chạy trên Temurin 17, 21 và 26, cho kết quả trùng byte. Build APK/AAB đầy đủ vẫn theo target Java 21 của J2ME Loader và cần JDK tương thích Gradle/AGP. Bản APK/AAB đã xác thực trước đây dùng JDK 21. Đợt này không chạy lại build Android đầy đủ.
+
+Windows Registry và macOS `java_home` đã có bộ dò nhưng chưa chạy thử trên máy Windows/macOS. Chưa xác minh các bản JDK ngoài ma trận trên, kể cả JDK 27 trở lên. Chưa đo FPS, tải GPU hoặc độ ổn định dài hạn.
+
+| Archive Linux hiện tại | SHA-256 |
+| --- | --- |
+| Native với Temurin 26 | `7287c9194afd1a08a848c463b3b8a9d67f858a24572d6b1871f289846aa98c5a` |
+| Portable với Temurin 17 | `cb70d663c455fcf7f8783366bec01f426131f2e52b5fefc1545530e7bffea130` |

@@ -1,0 +1,6 @@
+/dragonball-java-26-smoke network=none uid=65532:65532 read_only=true exit=0 oom=false
+/dragonball-java-portable-smoke network=none uid=65532:65532 read_only=true exit=0 oom=false
+/dragonball-java-21-menu network=none uid=65532:65532 read_only=true exit=0 oom=false
+/dragonball-java-22-menu network=none uid=65532:65532 read_only=true exit=0 oom=false
+/dragonball-java-23-menu network=none uid=65532:65532 read_only=true exit=0 oom=false
+/dragonball-java-24-menu network=none uid=65532:65532 read_only=true exit=0 oom=false

@@ -43,7 +43,7 @@ def java_tool(name):
     home = os.environ.get("JAVA_HOME")
     result = (Path(home) / "bin" / tool) if home else shutil.which(tool)
     if not result or not Path(result).is_file():
-        raise ValueError(f"JDK 21 executable {name} unavailable. Set JAVA_HOME.")
+        raise ValueError(f"JDK executable {name} unavailable. Set JAVA_HOME or add the JDK to PATH.")
     return Path(result)
 
 

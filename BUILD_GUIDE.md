@@ -4,44 +4,39 @@ Các bản đóng gói dùng chung bytecode MIDP 2.0 / CLDC 1.1 và tài nguyên
 
 ## Linux, Windows và macOS
 
-Cần Python 3.10+, Git, JDK 21 đầy đủ có `jpackage` và Java AWT, cùng checkout FreeJ2ME-Plus tại commit `e1059a9dcfb2af0c520ef26ddbcb9548f4fff4a6`. Dùng JDK đúng hệ điều hành và kiến trúc đích. Lấy nguồn FreeJ2ME-Plus rồi cung cấp đường dẫn qua `FREEJ2ME_PLUS_SOURCE`. Builder lấy đúng commit từ checkout này.
+Cần Python 3.10+, Git và một JDK đầy đủ trên hệ điều hành đích. **Mức hỗ trợ tối thiểu của Desktop là Java 17.** FreeJ2ME-Plus và launcher được biên dịch bằng `javac --release 17`. Bản build thử compiler, chạy một phép kiểm tra AWT và kiểm tra runtime thực tế. Các phiên bản mới hơn được chấp nhận nếu vượt qua các bước này.
 
-Linux:
+Chạy lệnh phù hợp từ thư mục repo.
 
-```bash
-export JAVA_HOME=/path/to/jdk-21
-export FREEJ2ME_PLUS_SOURCE=/path/to/freej2me-plus
-bash build_linux.sh Release
-./dist/Linux/DragonBallOnline/bin/DragonBallOnline
-```
+| Hệ điều hành | Lệnh | Launcher native mặc định |
+| --- | --- | --- |
+| Windows | `build_windows.bat Release` | `dist\Windows\DragonBallOnline\DragonBallOnline.exe` |
+| Linux | `bash build_linux.sh Release` | `dist/Linux/DragonBallOnline/bin/DragonBallOnline` |
+| macOS | `bash build_macos.sh Release` | `dist/macOS/DragonBallOnline.app` |
 
-Windows, trong CMD:
+Desktop dò lần lượt `JAVA_HOME`, `PATH`, Windows Registry hoặc `java_home` trên macOS, rồi các thư mục cài đặt phổ biến. Các trình cài Oracle, Eclipse Temurin, Microsoft OpenJDK, Amazon Corretto, Azul Zulu và OpenJDK được dò qua các vị trí tương ứng. Nếu một bản chỉ có runtime hoặc không biên dịch được target Java 17, build sẽ kiểm tra bản tiếp theo. Không cần thay đổi cài đặt Java của hệ thống.
+
+Có thể chỉ định phiên bản Java hoặc đường dẫn đến JDK đã cài.
 
 ```bat
-set "JAVA_HOME=C:\tools\jdk-21"
-set "FREEJ2ME_PLUS_SOURCE=C:\src\freej2me-plus"
-build_windows.bat Release
-dist\Windows\DragonBallOnline\DragonBallOnline.exe
+build_windows.bat Release --java-version 25
+build_windows.bat Release --jdk-home "C:\Program Files\Eclipse Adoptium\jdk-17"
 ```
 
-macOS:
+Lần đầu cần truy cập GitHub để lấy đúng commit FreeJ2ME-Plus `e1059a9dcfb2af0c520ef26ddbcb9548f4fff4a6`. Build lưu nguồn dưới `dist/.desktop-dependencies/` để các lần sau dùng lại. Khi đã có checkout upstream hoặc cần build offline, truyền `--emulator-source /path/to/freej2me-plus` hoặc đặt `FREEJ2ME_PLUS_SOURCE`.
 
-```bash
-export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
-export FREEJ2ME_PLUS_SOURCE=/path/to/freej2me-plus
-bash build_macos.sh Release
-open dist/macOS/DragonBallOnline.app
-```
+- Mặc định, builder ưu tiên `jpackage` có thể chạy và đóng gói launcher native. Nếu JDK hợp lệ thiếu công cụ này, builder tạo thư mục `DragonBallOnline-portable` gồm JAR, dữ liệu game, Java runtime và script khởi động. Dùng `DragonBallOnline.bat` trên Windows hoặc `DragonBallOnline.sh` trên Linux/macOS. Có thể chọn bằng `--package native` hoặc `--package portable`.
+- Cả hai kiểu gói đều có runtime đi kèm. Phân phối nguyên thư mục Windows/Linux hoặc nguyên bundle macOS. Bundle macOS cần ký và notarization phù hợp trước khi phát hành công khai.
+- Mode `Debug` ghi vào thư mục `Debug` của nền tảng. `--output-dir` đổi thư mục đích của một lần build.
+- `python3 build_all.py --target desktop --mode release` chọn hệ điều hành hiện tại. Có thể truyền các tùy chọn Desktop `--jdk-home`, `--java-version` và `--package` cho trình điều phối.
 
-Dùng `Debug` để build ảnh debug ở thư mục `Debug` của nền tảng. Thư mục app-image chứa launcher, Java runtime và dữ liệu đi kèm. Phân phối cả thư mục Windows/Linux hoặc cả bundle macOS. EXE Windows là launcher của app-image. Bundle macOS tạo cục bộ cần quy trình ký và notarization phù hợp trước khi phát hành. Bản đóng gói không ghi khóa ký vào repo.
-
-`python3 build_all.py --target desktop --mode release` tự chọn đích desktop theo hệ điều hành. Có thể lặp `--target` để thử nhiều đích. Trình điều phối trả mã lỗi nếu bất kỳ đích nào không build được, kể cả đích chưa hỗ trợ.
+Ma trận Linux đã build đạt với Temurin 17, 21, 22, 23, 24, 25 và 26. Xem phiên bản đầy đủ, các ca chạy gameplay và phạm vi chưa kiểm thử trong [TEST_REPORT.md](TEST_REPORT.md).
 
 Bản desktop đặt RMS trong thư mục dữ liệu riêng của ứng dụng. Linux dùng `$XDG_DATA_HOME/DragonBallOnline` hoặc `~/.local/share/DragonBallOnline`. Windows dùng `%LOCALAPPDATA%\DragonBallOnline`. macOS dùng `~/Library/Application Support/DragonBallOnline`. Để kiểm tra launcher và cấu hình offline, truyền `--version` hoặc `--check-offline` cho file chạy.
 
 ## Android
 
-Cần Python 3.10+, Git, JDK 21, Gradle 9.6, Android SDK Platform 37, Build Tools 36.0.0 và 37.0.0, Platform Tools và NDK r29 `29.0.14206865`. Chuẩn bị SDK và đồng ý giấy phép bằng SDK Manager. Dự án sử dụng J2ME Loader tag `1.9.1` tại `776f13e364380583338ce73af0bc984a7409f676`, bao gồm TinySoundFont đúng gitlink. ASM 9.11 tải từ Maven Central được script kiểm tra SHA-512. Hai dependency lấy từ bản nguồn tương ứng để tránh phụ thuộc JitPack.
+Cần Python 3.10+, Git, JDK tương thích Gradle 9.6/AGP 9.4.1 và compiler hỗ trợ target Java 21 của J2ME Loader, Gradle 9.6, Android SDK Platform 37, Build Tools 36.0.0 và 37.0.0, Platform Tools và NDK r29 `29.0.14206865`. Chuẩn bị SDK và đồng ý giấy phép bằng SDK Manager. Dự án sử dụng J2ME Loader tag `1.9.1` tại `776f13e364380583338ce73af0bc984a7409f676`, bao gồm TinySoundFont đúng gitlink. ASM 9.11 tải từ Maven Central được script kiểm tra SHA-512. Hai dependency lấy từ bản nguồn tương ứng để tránh phụ thuộc JitPack.
 
 | Thư mục bên ngoài repo | Nguồn và revision |
 | --- | --- |

@@ -1,0 +1,70 @@
+Minimum desktop Java: 17
+Java 23.0.2 | JDK /workspace/scratch/dragonball-jdk-matrix/jdk-23 | --jdk-home
+  javac 23.0.2 (/workspace/scratch/dragonball-jdk-matrix/jdk-23/bin/javac)
+  jar jar 23.0.2 | jlink 23.0.2 | jpackage 23.0.2
+  Compatible: javac --release 17 and Java execution verified; desktop GUI library present.
+Selected JDK: /workspace/scratch/dragonball-jdk-matrix/jdk-23 (Java 23; targeting Java 17)
+[1/4] Stage shared Java ME client for Linux Release
+Java ME client: /workspace/scratch/dragonball-jdk-matrix/outputs/23/.desktop-build-zwkpqwgn/input/dragonball-game.jar
+Commit: 69089a974414199bc211de6c6811eb8c6c9985a7 | Files: 5406 | SHA-256: eb667315a754610cbca081aedf33e8dcb6ad2c787bd6aca0ebe9ca4f9ca084a7
+[2/4] Compile FreeJ2ME-Plus and desktop launcher from e1059a9dcfb2af0c520ef26ddbcb9548f4fff4a6
+src/javax/microedition/m3g/Loader.java:1185: warning: [removal] Integer(int) in Integer has been deprecated and marked for removal
+				hashtable.put(new Integer(parameterID), parameterBytes);
+				              ^
+src/org/objectweb/asm/ClassReader.java:1620: warning: [removal] Byte(byte) in Byte has been deprecated and marked for removal
+                        new Byte((byte) readInt(items[readUnsignedShort(v)])));
+                        ^
+src/org/objectweb/asm/ClassReader.java:1631: warning: [removal] Short(short) in Short has been deprecated and marked for removal
+                        new Short((short) readInt(items[readUnsignedShort(v)])));
+                        ^
+src/org/objectweb/asm/ClassReader.java:1636: warning: [removal] Character(char) in Character has been deprecated and marked for removal
+                        new Character((char) readInt(items[readUnsignedShort(v)])));
+                        ^
+src/org/objectweb/asm/ClassReader.java:2034: warning: [removal] Integer(int) in Integer has been deprecated and marked for removal
+                return new Integer(readInt(index));
+                       ^
+src/org/objectweb/asm/ClassReader.java:2036: warning: [removal] Float(float) in Float has been deprecated and marked for removal
+                return new Float(Float.intBitsToFloat(readInt(index)));
+                       ^
+src/org/objectweb/asm/ClassReader.java:2038: warning: [removal] Long(long) in Long has been deprecated and marked for removal
+                return new Long(readLong(index));
+                       ^
+src/org/objectweb/asm/ClassReader.java:2040: warning: [removal] Double(double) in Double has been deprecated and marked for removal
+                return new Double(Double.longBitsToDouble(readLong(index)));
+                       ^
+src/org/objectweb/asm/Opcodes.java:130: warning: [removal] Integer(int) in Integer has been deprecated and marked for removal
+    Integer TOP = new Integer(0);
+                  ^
+src/org/objectweb/asm/Opcodes.java:131: warning: [removal] Integer(int) in Integer has been deprecated and marked for removal
+    Integer INTEGER = new Integer(1);
+                      ^
+src/org/objectweb/asm/Opcodes.java:132: warning: [removal] Integer(int) in Integer has been deprecated and marked for removal
+    Integer FLOAT = new Integer(2);
+                    ^
+src/org/objectweb/asm/Opcodes.java:133: warning: [removal] Integer(int) in Integer has been deprecated and marked for removal
+    Integer DOUBLE = new Integer(3);
+                     ^
+src/org/objectweb/asm/Opcodes.java:134: warning: [removal] Integer(int) in Integer has been deprecated and marked for removal
+    Integer LONG = new Integer(4);
+                   ^
+src/org/objectweb/asm/Opcodes.java:135: warning: [removal] Integer(int) in Integer has been deprecated and marked for removal
+    Integer NULL = new Integer(5);
+                   ^
+src/org/objectweb/asm/Opcodes.java:136: warning: [removal] Integer(int) in Integer has been deprecated and marked for removal
+    Integer UNINITIALIZED_THIS = new Integer(6);
+                                 ^
+src/org/objectweb/asm/tree/LookupSwitchInsnNode.java:83: warning: [removal] Integer(int) in Integer has been deprecated and marked for removal
+                this.keys.add(new Integer(keys[i]));
+                              ^
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+16 warnings
+[3/4] Prepare the bundled runtime
+  Packaging native launcher with jpackage
+[4/4] Validate the launcher and offline transport policy
+DragonBallOnline 2.0.0 | Java 23.0.2+7 | /workspace/scratch/dragonball-jdk-matrix/outputs/23/.desktop-build-zwkpqwgn/output/DragonBallOnline/lib/app/dragonball-game.jar
+Blocked by offline adapter: https://localhost/
+Blocked by offline adapter: socket://127.0.0.1:14445
+Blocked by offline adapter: datagram://127.0.0.1:22123
+Blocked by offline adapter: dojanetstub://localhost/
+Launcher: /workspace/scratch/dragonball-jdk-matrix/outputs/23/DragonBallOnline/bin/DragonBallOnline
