@@ -1,0 +1,23 @@
+# Known absent x3/x4 artwork approved by the user. x2 remains strict.
+bg/b142.png
+bg/fire1.png
+bg/fire2.png
+bg/ship.png
+bg/trans.png
+mainImage/18+.png
+mainImage/black.png
+mainImage/eo_1_0.png
+mainImage/eo_1_1.png
+mainImage/eo_1_2.png
+# portal is optional only in archived x4; x3 tooling supplies/requires it.
+mainImage/portal.png
+img_by_name/aura_40_1.png
+# Native boss renderers use effectdata/100,101,108 instead of these old payloads.
+mob/70/data
+mob/70/meta
+mob/70/tail
+mob/70/img.png
+mob/71/data
+mob/71/meta
+mob/71/tail
+mob/71/img.png
