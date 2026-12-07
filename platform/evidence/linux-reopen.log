@@ -1,0 +1,50 @@
+[INFO] Loading MIDlet: DragonBoy | Main Class: main.GameMidlet
+[ERROR] javax.microedition.media.Manager: Couldn't open Tone Player: Can not open line
+[INFO] javax.microedition.midlet.MIDlet: Create MIDlet
+[INFO] javax.microedition.lcdui.Canvas: Create Canvas:320, 480
+[ERROR] org.recompile.mobile.MIDletLoader: Couldn't find resource 'x1/bg/light.png' in jar: file:/app/lib/app/dragonball-game.jar
+[ERROR] org.recompile.mobile.MIDletLoader: Couldn't find resource 'x1/bg/light.png' in jar: file:/app/lib/app/dragonball-game.jar
+[ERROR] org.recompile.mobile.MIDletLoader: Couldn't find resource 'x1/bg/light.png' in jar: file:/app/lib/app/dragonball-game.jar
+[ERROR] org.recompile.mobile.MIDletLoader: Couldn't find resource 'x1/bg/light.png' in jar: file:/app/lib/app/dragonball-game.jar
+[ERROR] org.recompile.mobile.MIDletLoader: Couldn't find resource 'x1/mainImage/myTexture2dat-trai-dat.png' in jar: file:/app/lib/app/dragonball-game.jar
+[ERROR] org.recompile.mobile.MIDletLoader: Couldn't find resource 'x1/mainImage/myTexture2dat-trai-dat.png' in jar: file:/app/lib/app/dragonball-game.jar
+[ERROR] org.recompile.mobile.MIDletLoader: Couldn't find resource 'x1/mainImage/myTexture2dat-trai-dat.png' in jar: file:/app/lib/app/dragonball-game.jar
+[ERROR] org.recompile.mobile.MIDletLoader: Couldn't find resource 'x1/mainImage/myTexture2dat-trai-dat.png' in jar: file:/app/lib/app/dragonball-game.jar
+[ERROR] org.recompile.mobile.MIDletLoader: Couldn't find resource 'x1/mainImage/glass0.png' in jar: file:/app/lib/app/dragonball-game.jar
+[ERROR] org.recompile.mobile.MIDletLoader: Couldn't find resource 'x1/mainImage/glass0.png' in jar: file:/app/lib/app/dragonball-game.jar
+[ERROR] org.recompile.mobile.MIDletLoader: Couldn't find resource 'x1/mainImage/glass1.png' in jar: file:/app/lib/app/dragonball-game.jar
+[ERROR] org.recompile.mobile.MIDletLoader: Couldn't find resource 'x1/mainImage/glass1.png' in jar: file:/app/lib/app/dragonball-game.jar
+[ERROR] org.recompile.mobile.players.WAVPlayer: Could not prepare wav stream:No line matching interface Clip supporting format PCM_SIGNED unknown sample rate, 16 bit, stereo, 4 bytes/frame, big-endian is supported.
+[ERROR] org.recompile.mobile.PlatformPlayer: Could not close player: Cannot invoke "javax.sound.sampled.Clip.isRunning()" because "this.wavClip" is null
+java.lang.NullPointerException: Cannot invoke "javax.sound.sampled.Clip.isRunning()" because "this.wavClip" is null
+	at org.recompile.mobile.players.WAVPlayer.isRunning(Unknown Source)
+	at org.recompile.mobile.PlatformPlayer.isRunning(Unknown Source)
+	at org.recompile.mobile.PlatformPlayer.close(Unknown Source)
+	at x.xfum.xvkd(Unknown Source)
+	at x.xfum.x3u4(Unknown Source)
+	at x.xfum.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[ERROR] org.recompile.mobile.MIDletLoader: Couldn't find resource 'x1/t/5$1.png' in jar: file:/app/lib/app/dragonball-game.jar
+[ERROR] org.recompile.mobile.MIDletLoader: Couldn't find resource 'x1/t/5$1.png' in jar: file:/app/lib/app/dragonball-game.jar
+[ERROR] org.recompile.mobile.MIDletLoader: Couldn't find resource 'x1/t/5$1.png' in jar: file:/app/lib/app/dragonball-game.jar
+[ERROR] org.recompile.mobile.MIDletLoader: Couldn't find resource 'x1/t/5$1.png' in jar: file:/app/lib/app/dragonball-game.jar
+[ERROR] org.recompile.mobile.players.WAVPlayer: Could not prepare wav stream:No line matching interface Clip supporting format PCM_SIGNED unknown sample rate, 16 bit, stereo, 4 bytes/frame, big-endian is supported.
+java.lang.NullPointerException: Cannot invoke "javax.sound.sampled.Clip.isRunning()" because "this.wavClip" is null
+[ERROR] org.recompile.mobile.PlatformPlayer: Could not close player: Cannot invoke "javax.sound.sampled.Clip.isRunning()" because "this.wavClip" is null
+	at org.recompile.mobile.players.WAVPlayer.isRunning(Unknown Source)
+	at org.recompile.mobile.PlatformPlayer.isRunning(Unknown Source)
+	at org.recompile.mobile.PlatformPlayer.close(Unknown Source)
+	at x.xfum.xvkd(Unknown Source)
+	at x.xfum.x3u4(Unknown Source)
+	at x.xfum.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+java.lang.NullPointerException: Cannot invoke "javax.sound.sampled.Clip.isRunning()" because "this.wavClip" is null
+	at org.recompile.mobile.players.WAVPlayer.isRunning(Unknown Source)
+[ERROR] org.recompile.mobile.players.WAVPlayer: Could not prepare wav stream:No line matching interface Clip supporting format PCM_SIGNED unknown sample rate, 16 bit, stereo, 4 bytes/frame, big-endian is supported.
+	at org.recompile.mobile.PlatformPlayer.isRunning(Unknown Source)
+	at org.recompile.mobile.PlatformPlayer.close(Unknown Source)
+[ERROR] org.recompile.mobile.PlatformPlayer: Could not close player: Cannot invoke "javax.sound.sampled.Clip.isRunning()" because "this.wavClip" is null
+	at x.xfum.xvkd(Unknown Source)
+	at x.xfum.x3u4(Unknown Source)
+	at x.xfum.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)

@@ -1,0 +1,14 @@
+[1/4] Preparing shared Java ME game archive
+Java ME client: /workspace/scratch/dragonball-android-tools/preflight/dragonball-android-ufjzmfwl/dragonball-game.jar
+Commit: bf345d77d7879d05abd359cb697c3a139c3c1d1e | Files: 5406 | SHA-256: 1230a0b604ba0e0ef7436038b2a1b966e82b93ba8661fc1324e1e60f3582820f
+[2/4] Adapting MIDlet classes for Android DEX
+Prepared 529 Android-compatible classes and 4877 original resource files.
+Warning in /workspace/scratch/dragonball-android-tools/preflight/dragonball-android-ufjzmfwl/dragonball-classes.jar:x/xetz.class:
+Type `javax.microedition.lcdui.CommandListener` was not found, it is required for default or static interface methods desugaring of `x.xetz`
+Warning in /workspace/scratch/dragonball-android-tools/preflight/dragonball-android-ufjzmfwl/dragonball-classes.jar:main/GameMidlet.class:
+Type `javax.microedition.midlet.MIDlet` was not found, it is required for default or static interface methods desugaring of `main.GameMidlet`
+Warning in /workspace/scratch/dragonball-android-tools/preflight/dragonball-android-ufjzmfwl/dragonball-classes.jar:x/xfum.class:
+Type `javax.microedition.media.PlayerListener` was not found, it is required for default or static interface methods desugaring of `x.xfum`
+Warning in /workspace/scratch/dragonball-android-tools/preflight/dragonball-android-ufjzmfwl/dragonball-classes.jar:x/xgta.class:
+Type `javax.microedition.lcdui.Canvas` was not found, it is required for default or static interface methods desugaring of `x.xgta`
+Client-only DEX, without runtime: /workspace/scratch/dragonball-android-tools/dragonball-client-only.dex

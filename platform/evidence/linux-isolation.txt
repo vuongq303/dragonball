@@ -1,0 +1,2 @@
+network=none uid=65532:65532 read_only=true exit=0 oom=false
+reopen network=none uid=65532:65532 read_only=true exit=0 oom=false
